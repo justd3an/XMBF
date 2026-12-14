@@ -23,7 +23,7 @@ bool is_element(const xmlpp::Node* node)
 
 int get_int(xmlpp::Node* node, const std::string& name)
 {
-  xmlpp::NodeSet set = node->find(name);
+  xmlpp::Node::NodeSet set = node->find(name);
   if(set.size()!=1)
   {
     std::cerr << " Error: \"" << node->get_path() << "/" << name << "\" did not return unique node" << std::endl << std::endl;
@@ -101,7 +101,7 @@ int get_non_negative_int(xmlpp::Node* node, const std::string& name)
 
 double get_double(xmlpp::Node* node, const std::string& name)
 {
-  xmlpp::NodeSet set = node->find(name);
+  xmlpp::Node::NodeSet set = node->find(name);
   if(set.size()!=1)
   {
     std::cerr << " Error: \"" << node->get_path() << "/" << name << "\" did not return unique node" << std::endl << std::endl;
@@ -156,7 +156,7 @@ double get_positive_double(xmlpp::Node* node, const std::string& name)
 
 std::string get_string(xmlpp::Node* node, const std::string& name)
 {
-  xmlpp::NodeSet set = node->find(name);
+  xmlpp::Node::NodeSet set = node->find(name);
   if(set.size()!=1)
   {
     std::cerr << " Error: \"" << node->get_path() << "/" << name << "\" did not return unique node" << std::endl << std::endl;
@@ -185,7 +185,7 @@ std::string get_string(xmlpp::Node* node, const std::string& name)
 
 bool get_bool(xmlpp::Node* node, const std::string& name)
 {
-  xmlpp::NodeSet set = node->find(name);
+  xmlpp::Node::NodeSet set = node->find(name);
   if(set.size()!=1)
   {
     std::cerr << " Error: \"" << node->get_path() << "/" << name << "\" did not return unique node" << std::endl << std::endl;
@@ -221,7 +221,7 @@ bool get_bool(xmlpp::Node* node, const std::string& name)
 
 bool name_exists(xmlpp::Node* node, const std::string& name)
 {
-  xmlpp::NodeSet set = node->find(name);
+  xmlpp::Node::NodeSet set = node->find(name);
   if(set.size()>0)
   {
     return true;
@@ -233,10 +233,10 @@ bool name_exists(xmlpp::Node* node, const std::string& name)
 }
 
 
-xmlpp::Node* get_node(xmlpp::NodeSet node_set, const std::string& property_name, const std::string& property_value)
+xmlpp::Node* get_node(xmlpp::Node::NodeSet node_set, const std::string& property_name, const std::string& property_value)
 {
   std::vector<xmlpp::Node*> matching_nodes;
-  for(xmlpp::NodeSet::iterator node_set_it=node_set.begin(); node_set_it!=node_set.end(); ++node_set_it)
+  for(xmlpp::Node::NodeSet::iterator node_set_it=node_set.begin(); node_set_it!=node_set.end(); ++node_set_it)
   {
     std::string value; try { value=get_string(*node_set_it, property_name); } catch (int e) { goto next; }
     if(value==property_value)
@@ -256,10 +256,10 @@ xmlpp::Node* get_node(xmlpp::NodeSet node_set, const std::string& property_name,
   }
 }
 
-xmlpp::Node* get_node_two_properties(xmlpp::NodeSet node_set, const std::string& property_name1, const std::string& property_value1, const std::string& property_name2, const std::string& property_value2)
+xmlpp::Node* get_node_two_properties(xmlpp::Node::NodeSet node_set, const std::string& property_name1, const std::string& property_value1, const std::string& property_name2, const std::string& property_value2)
 {
   std::vector<xmlpp::Node*> matching_nodes;
-  for(xmlpp::NodeSet::iterator node_set_it=node_set.begin(); node_set_it!=node_set.end(); ++node_set_it)
+  for(xmlpp::Node::NodeSet::iterator node_set_it=node_set.begin(); node_set_it!=node_set.end(); ++node_set_it)
   {
     std::string value1;
     std::string value2;
@@ -286,11 +286,11 @@ xmlpp::Node* get_node_two_properties(xmlpp::NodeSet node_set, const std::string&
 
 void set_double(xmlpp::Node* node, const std::string& name, double value, const std::string& indentation, bool last)
 {
-  xmlpp::NodeSet set = node->find(name);
+  xmlpp::Node::NodeSet set = node->find(name);
   if(set.size()==0)
   {
-    xmlpp::Element* child_node = node->add_child(name);
-    child_node->set_child_text(boost::lexical_cast<std::string>(value));
+    xmlpp::Element* child_node = dynamic_cast<xmlpp::Element*>(node)->add_child_element(name);
+    child_node->set_first_child_text(boost::lexical_cast<std::string>(value));
     // add indentation
     xmlpp::Node* previous = child_node->get_previous_sibling();
     xmlpp::TextNode* previous_tn = dynamic_cast<xmlpp::TextNode*>(previous);
@@ -321,9 +321,9 @@ void set_double(xmlpp::Node* node, const std::string& name, double value, const 
     }
     else
     {
-      node->remove_child(*(set.begin()));
-      xmlpp::Element* child_node = node->add_child(name);
-      child_node->set_child_text(boost::lexical_cast<std::string>(value));
+      xmlpp::Node::remove_node(*(set.begin()));
+      xmlpp::Element* child_node = dynamic_cast<xmlpp::Element*>(node)->add_child_element(name);
+      child_node->set_first_child_text(boost::lexical_cast<std::string>(value));
     }
     return;
   }
@@ -339,11 +339,11 @@ void set_double(xmlpp::Node* node, const std::string& name, double value, const 
 
 void set_string(xmlpp::Node* node, const std::string& name, const std::string& value, const std::string& indentation, bool last)
 {
-  xmlpp::NodeSet set = node->find(name);
+  xmlpp::Node::NodeSet set = node->find(name);
   if(set.size()==0)
   {
-    xmlpp::Element* child_node = node->add_child(name);
-    child_node->set_child_text(value);
+    xmlpp::Element* child_node = dynamic_cast<xmlpp::Element*>(node)->add_child_element(name);
+    child_node->set_first_child_text(value);
     // add indentation
     xmlpp::Node* previous = child_node->get_previous_sibling();
     xmlpp::TextNode* previous_tn = dynamic_cast<xmlpp::TextNode*>(previous);
@@ -374,9 +374,9 @@ void set_string(xmlpp::Node* node, const std::string& name, const std::string& v
     }
     else
     {
-      node->remove_child(*(set.begin()));
-      xmlpp::Element* child_node = node->add_child(name);
-      child_node->set_child_text(value);
+      xmlpp::Node::remove_node(*(set.begin()));
+      xmlpp::Element* child_node = dynamic_cast<xmlpp::Element*>(node)->add_child_element(name);
+      child_node->set_first_child_text(value);
     }
     return;
   }

@@ -13,13 +13,13 @@ bool get_constants(combined_model* c_model,
     return true;
   }
 
-  xmlpp::NodeSet constant_values_nodeset = root_node->find("constant_values");
+  xmlpp::Node::NodeSet constant_values_nodeset = const_cast<xmlpp::Node*>(root_node)->find("constant_values");
   if(constant_values_nodeset.size()!=1)
   {
     std::cerr << "Error: \"constant_values\" did not return unique node" << std::endl << std::endl;
     return false;
   }
-  xmlpp::NodeSet constants_nodeset=(*constant_values_nodeset.begin())->find("constant");
+  xmlpp::Node::NodeSet constants_nodeset=(*constant_values_nodeset.begin())->find("constant");
 
   for(int c=0; c<c_model->get_n_constants(); ++c)
   {

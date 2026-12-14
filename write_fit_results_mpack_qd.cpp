@@ -39,11 +39,11 @@ bool write_fit_results(fitter* _fitter, bool bayesian, bool converged, int n_par
 
     addchild(root, "Q", gsl_sf_gamma_inc_Q(dof/2.0, chisqr/2.0));
 
-    xmlpp::Element* parameters_node = root->add_child("parameter_values");
+    xmlpp::Element* parameters_node = root->add_child_element("parameter_values");
 
     for(int p=0; p<parameter_names.size(); ++p)
     {
-      xmlpp::Element* parameter_node = parameters_node->add_child("parameter");
+      xmlpp::Element* parameter_node = parameters_node->add_child_element("parameter");
 
       addchild(parameter_node, "name", parameter_names[p]);
 

@@ -37,7 +37,7 @@ bool replace_macros(xmlpp::Node* root_node)
 {
   // read macros
   std::map<std::string, std::string> macros;
-  xmlpp::NodeSet all_macros_nodeset = root_node->find("macros");
+  xmlpp::Node::NodeSet all_macros_nodeset = root_node->find("macros");
   if(all_macros_nodeset.size()>1)
   {
     std::cerr << "Error: \"macros\" did not return unique node" << std::endl << std::endl;
@@ -45,8 +45,8 @@ bool replace_macros(xmlpp::Node* root_node)
   }
   if(all_macros_nodeset.size()==1)
   {
-    xmlpp::NodeSet macros_nodeset=(*all_macros_nodeset.begin())->find("macro");
-    for(xmlpp::NodeSet::iterator it=macros_nodeset.begin(); it!=macros_nodeset.end(); ++it)
+    xmlpp::Node::NodeSet macros_nodeset=(*all_macros_nodeset.begin())->find("macro");
+    for(xmlpp::Node::NodeSet::iterator it=macros_nodeset.begin(); it!=macros_nodeset.end(); ++it)
     {
       std::string name;
       try { name=get_string(*it, "name"); } catch (int e) { return false; }

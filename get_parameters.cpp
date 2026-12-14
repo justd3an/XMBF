@@ -13,13 +13,13 @@ bool get_parameters(combined_model* c_model,
   priors.clear();          priors.resize(c_model->get_n_parameters());
   sigmas.clear();          sigmas.resize(c_model->get_n_parameters());
 
-  xmlpp::NodeSet parameter_values_nodeset = root_node->find("parameter_values");
+  xmlpp::Node::NodeSet parameter_values_nodeset = const_cast<xmlpp::Node*>(root_node)->find("parameter_values");
   if(parameter_values_nodeset.size()!=1)
   {
     std::cerr << "Error: \"parameter_values\" did not return unique node" << std::endl << std::endl;
     return false;
   }
-  xmlpp::NodeSet parameters_nodeset=(*parameter_values_nodeset.begin())->find("parameter");
+  xmlpp::Node::NodeSet parameters_nodeset=(*parameter_values_nodeset.begin())->find("parameter");
   for(int p=0; p<c_model->get_n_parameters(); ++p)
   {
     xmlpp::Node* parameter_node;

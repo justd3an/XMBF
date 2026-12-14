@@ -9,7 +9,7 @@ bool get_chi_sqr_extra_term(std::string& function,
                             const xmlpp::Node* root_node)
 {
 
-  xmlpp::NodeSet chi_sqr_extra_term_nodeset = root_node->find("chi_sqr_extra_term");
+  xmlpp::Node::NodeSet chi_sqr_extra_term_nodeset = const_cast<xmlpp::Node*>(root_node)->find("chi_sqr_extra_term");
   if(chi_sqr_extra_term_nodeset.size()!=1)
   {
     std::cerr << "Error: \"chi_sqr_extra_term\" did not return unique node" << std::endl << std::endl;
@@ -26,8 +26,8 @@ bool get_chi_sqr_extra_term(std::string& function,
 
   constant_names.clear();
   constant_values.clear();
-  xmlpp::NodeSet constants_nodeset=(*chi_sqr_extra_term_nodeset.begin())->find("constant");
-  for(xmlpp::NodeSet::iterator it=constants_nodeset.begin(); it!=constants_nodeset.end(); ++it)
+  xmlpp::Node::NodeSet constants_nodeset=(*chi_sqr_extra_term_nodeset.begin())->find("constant");
+  for(xmlpp::Node::NodeSet::iterator it=constants_nodeset.begin(); it!=constants_nodeset.end(); ++it)
   {
     std::string name;
     try { name=get_string(*it, "name"); } catch (int e) { return false; }
@@ -47,14 +47,14 @@ bool get_chi_sqr_extra_term(std::string& function,
   if(name_exists(*chi_sqr_extra_term_nodeset.begin(), "mixed_second_derivatives"))
   {
     mixed_second_derivatives_specified=true;
-    xmlpp::NodeSet mixed_second_derivatives_nodeset = (*chi_sqr_extra_term_nodeset.begin())->find("mixed_second_derivatives");
+    xmlpp::Node::NodeSet mixed_second_derivatives_nodeset = (*chi_sqr_extra_term_nodeset.begin())->find("mixed_second_derivatives");
     if(mixed_second_derivatives_nodeset.size()!=1)
     {
       std::cerr << "Error: \"mixed_second_derivatives\" did not return unique node" << std::endl << std::endl;
       return false;
     }
-    xmlpp::NodeSet combinations_nodeset=(*mixed_second_derivatives_nodeset.begin())->find("combination");
-    for(xmlpp::NodeSet::iterator combinations_iter=combinations_nodeset.begin(); combinations_iter!=combinations_nodeset.end(); ++combinations_iter)
+    xmlpp::Node::NodeSet combinations_nodeset=(*mixed_second_derivatives_nodeset.begin())->find("combination");
+    for(xmlpp::Node::NodeSet::iterator combinations_iter=combinations_nodeset.begin(); combinations_iter!=combinations_nodeset.end(); ++combinations_iter)
     {
       std::string name1; try { name1=get_string(*combinations_iter, "name1"); } catch (int e) { return false; }
       std::string name2; try { name2=get_string(*combinations_iter, "name2"); } catch (int e) { return false; }

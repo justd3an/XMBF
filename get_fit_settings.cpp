@@ -33,7 +33,7 @@ bool get_fit_settings(bool bootstrap,
                       cov_normalization& cn,
                       const xmlpp::Node* root_node)
 {
-  xmlpp::NodeSet fitsettings_nodeset = root_node->find("fit_settings");
+  xmlpp::Node::NodeSet fitsettings_nodeset = const_cast<xmlpp::Node*>(root_node)->find("fit_settings");
   if(fitsettings_nodeset.size()!=1)
   {
     std::cerr << "Error: \"fitsettings\" did not return unique node" << std::endl << std::endl;

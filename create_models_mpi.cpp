@@ -32,7 +32,7 @@ bool create_models(std::vector<abstract_model*>& models,
   plot_max.clear();
   plot_step.clear();
 
-  xmlpp::NodeSet combined_model_nodeset = root_node->find("combined_model");
+  xmlpp::Node::NodeSet combined_model_nodeset = const_cast<xmlpp::Node*>(root_node)->find("combined_model");
   if(combined_model_nodeset.size()!=1)
   {
     std::cerr << "Error: \"combined_model\" did not return unique node" << std::endl << std::endl;
@@ -1193,13 +1193,13 @@ bool create_models(std::vector<abstract_model*>& models,
       {
         int n_variables;      try { n_variables=get_positive_int(*model_list_iter, "n_variables");        } catch (int e) { return false; }
         std::vector< std::string > variables(n_variables);
-        xmlpp::NodeSet outer_variables_nodeset = (*model_list_iter)->find("variables");
+        xmlpp::Node::NodeSet outer_variables_nodeset = (*model_list_iter)->find("variables");
         if(outer_variables_nodeset.size()!=1)
         {
           std::cerr << "Error: \"variables\" did not return unique node" << std::endl << std::endl;
           return false;
         }
-        xmlpp::NodeSet variables_nodeset=(*outer_variables_nodeset.begin())->find("variable");
+        xmlpp::Node::NodeSet variables_nodeset=(*outer_variables_nodeset.begin())->find("variable");
         for(int v=0; v<n_variables; ++v)
         {
           xmlpp::Node* variable_node;
@@ -1238,13 +1238,13 @@ bool create_models(std::vector<abstract_model*>& models,
 
         int n_functions;      try { n_functions=get_positive_int(*model_list_iter, "n_functions");        } catch (int e) { return false; }
         std::vector< std::string > functions(n_functions);
-        xmlpp::NodeSet outer_functions_nodeset = (*model_list_iter)->find("functions");
+        xmlpp::Node::NodeSet outer_functions_nodeset = (*model_list_iter)->find("functions");
         if(outer_functions_nodeset.size()!=1)
         {
           std::cerr << "Error: \"functions\" did not return unique node" << std::endl << std::endl;
           return false;
         }
-        xmlpp::NodeSet functions_nodeset=(*outer_functions_nodeset.begin())->find("function");
+        xmlpp::Node::NodeSet functions_nodeset=(*outer_functions_nodeset.begin())->find("function");
         for(int f=0; f<n_functions; ++f)
         {
           xmlpp::Node* function_node;
@@ -1270,14 +1270,14 @@ bool create_models(std::vector<abstract_model*>& models,
         }
 
         std::vector< std::string > constants;
-        xmlpp::NodeSet outer_constants_nodeset = (*model_list_iter)->find("constants");
+        xmlpp::Node::NodeSet outer_constants_nodeset = (*model_list_iter)->find("constants");
         if(outer_constants_nodeset.size()!=1)
         {
           std::cerr << "Error: \"constants\" did not return unique node" << std::endl << std::endl;
           return false;
         }
-        xmlpp::NodeSet constants_nodeset=(*outer_constants_nodeset.begin())->find("name");
-        for(xmlpp::NodeSet::iterator constants_nodeset_it=constants_nodeset.begin(); constants_nodeset_it!=constants_nodeset.end(); ++constants_nodeset_it)
+        xmlpp::Node::NodeSet constants_nodeset=(*outer_constants_nodeset.begin())->find("name");
+        for(xmlpp::Node::NodeSet::iterator constants_nodeset_it=constants_nodeset.begin(); constants_nodeset_it!=constants_nodeset.end(); ++constants_nodeset_it)
         {
           xmlpp::Node::NodeList constant_name_list = keep_text_nodes((*constants_nodeset_it)->get_children());
           if(constant_name_list.size()!=1)
@@ -1317,14 +1317,14 @@ bool create_models(std::vector<abstract_model*>& models,
         }
 
         std::vector< std::string > parameters;
-        xmlpp::NodeSet outer_parameters_nodeset = (*model_list_iter)->find("parameters");
+        xmlpp::Node::NodeSet outer_parameters_nodeset = (*model_list_iter)->find("parameters");
         if(outer_parameters_nodeset.size()!=1)
         {
           std::cerr << "Error: \"parameters\" did not return unique node" << std::endl << std::endl;
           return false;
         }
-        xmlpp::NodeSet parameters_nodeset=(*outer_parameters_nodeset.begin())->find("name");
-        for(xmlpp::NodeSet::iterator parameters_nodeset_it=parameters_nodeset.begin(); parameters_nodeset_it!=parameters_nodeset.end(); ++parameters_nodeset_it)
+        xmlpp::Node::NodeSet parameters_nodeset=(*outer_parameters_nodeset.begin())->find("name");
+        for(xmlpp::Node::NodeSet::iterator parameters_nodeset_it=parameters_nodeset.begin(); parameters_nodeset_it!=parameters_nodeset.end(); ++parameters_nodeset_it)
         {
           xmlpp::Node::NodeList parameter_name_list = keep_text_nodes((*parameters_nodeset_it)->get_children());
           if(parameter_name_list.size()!=1)
@@ -1369,13 +1369,13 @@ bool create_models(std::vector<abstract_model*>& models,
 
         if(!num_diff)
         {
-          xmlpp::NodeSet outer_derivatives_nodeset = (*model_list_iter)->find("derivatives");
+          xmlpp::Node::NodeSet outer_derivatives_nodeset = (*model_list_iter)->find("derivatives");
           if(outer_derivatives_nodeset.size()!=1)
           {
             std::cerr << "Error: \"derivatives\" did not return unique node" << std::endl << std::endl;
             return false;
           }
-          xmlpp::NodeSet derivatives_nodeset=(*outer_derivatives_nodeset.begin())->find("derivative");
+          xmlpp::Node::NodeSet derivatives_nodeset=(*outer_derivatives_nodeset.begin())->find("derivative");
           for(int f=0; f<n_functions; ++f)
           {
             for(int p=0; p<n_parameters; ++p)
@@ -1437,7 +1437,7 @@ bool create_models(std::vector<abstract_model*>& models,
         model_groups.push_back(model_group);
 
         // read fit domain
-        xmlpp::NodeSet fit_domain_nodeset = (*model_list_iter) -> find("fit_domain");
+        xmlpp::Node::NodeSet fit_domain_nodeset = (*model_list_iter) -> find("fit_domain");
 
         std::vector< std::vector< std::string > > all_min_vector, all_max_vector;
         std::vector< std::vector< bool > > all_has_step_vector;
@@ -1458,7 +1458,7 @@ bool create_models(std::vector<abstract_model*>& models,
             return false;
           }
 
-          xmlpp::NodeSet range_nodeset =  domain_node -> find("range");
+          xmlpp::Node::NodeSet range_nodeset =  domain_node -> find("range");
           if(range_nodeset.size()<1)
           {
             std::cerr << " Error: \"" <<  domain_node -> get_path() << "/range\" did not return any nodes" << std::endl << std::endl;
@@ -1470,7 +1470,7 @@ bool create_models(std::vector<abstract_model*>& models,
           std::vector<double> step_vector;
           std::vector<bool> has_bootstrap_range_file_vector;
           std::vector<std::string> bootstrap_range_file_vector;
-          for(xmlpp::NodeSet::iterator range_iter=range_nodeset.begin(); range_iter!=range_nodeset.end(); ++range_iter)
+          for(xmlpp::Node::NodeSet::iterator range_iter=range_nodeset.begin(); range_iter!=range_nodeset.end(); ++range_iter)
           {
             std::string min; try { min=get_string(*range_iter, "min"); } catch (int e) { return false; }
             min_vector.push_back(min);
@@ -1518,7 +1518,7 @@ bool create_models(std::vector<abstract_model*>& models,
         // read plot domain
         if(perform_plot)
         {
-          xmlpp::NodeSet plot_domain_nodeset = (*model_list_iter) -> find("plot_domain");
+          xmlpp::Node::NodeSet plot_domain_nodeset = (*model_list_iter) -> find("plot_domain");
           std::vector< std::string > plot_min_vector, plot_max_vector;
           std::vector< int > plot_order_vector;
           std::vector< double > plot_step_vector;
@@ -1540,7 +1540,7 @@ bool create_models(std::vector<abstract_model*>& models,
             double step; try { step=get_positive_double(domain_node, "step"); } catch (int e) { return false; }
             plot_step_vector.push_back(step);
 
-            xmlpp::NodeSet range_nodeset =  domain_node -> find("range");
+            xmlpp::Node::NodeSet range_nodeset =  domain_node -> find("range");
             if(range_nodeset.size()!=1)
             {
               std::cerr << " Error: \"" <<  domain_node -> get_path() << "/range\" did not return unique node" << std::endl << std::endl;
@@ -1574,7 +1574,7 @@ bool create_models(std::vector<abstract_model*>& models,
 
 
         // read data file
-        xmlpp::NodeSet data_file_nodeset = (*model_list_iter) -> find("data_file");
+        xmlpp::Node::NodeSet data_file_nodeset = (*model_list_iter) -> find("data_file");
         if(data_file_nodeset.size()!=1)
         {
           std::cerr << " Error: \"" << (*model_list_iter)->get_path() << "/data_file\" did not return unique node" << std::endl << std::endl;

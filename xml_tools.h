@@ -29,9 +29,9 @@ bool get_bool(xmlpp::Node* node, const std::string& name);
 
 bool name_exists(xmlpp::Node* node, const std::string& name);
 
-xmlpp::Node* get_node(xmlpp::NodeSet node_set, const std::string& property_name, const std::string& property_value);
+xmlpp::Node* get_node(xmlpp::Node::NodeSet node_set, const std::string& property_name, const std::string& property_value);
 
-xmlpp::Node* get_node_two_properties(xmlpp::NodeSet node_set, const std::string& property_name1, const std::string& property_value1, const std::string& property_name2, const std::string& property_value2);
+xmlpp::Node* get_node_two_properties(xmlpp::Node::NodeSet node_set, const std::string& property_name1, const std::string& property_value1, const std::string& property_name2, const std::string& property_value2);
 
 void set_double(xmlpp::Node* node, const std::string& name, double value, const std::string& indentation, bool last);
 
@@ -40,8 +40,8 @@ void set_string(xmlpp::Node* node, const std::string& name, const std::string& v
 template<class T>
 void addchild(xmlpp::Element* elem, const std::string& name, T content)
 {
-  xmlpp::Element* child_elem = elem -> add_child(name);
-  child_elem->set_child_text(boost::lexical_cast<std::string>(content));
+  xmlpp::Element* child_elem = elem -> add_child_element(name);
+  child_elem->set_first_child_text(boost::lexical_cast<std::string>(content));
 }
 
 #endif
